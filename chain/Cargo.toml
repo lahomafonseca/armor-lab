@@ -9,14 +9,16 @@ serde_derive = "1.0"
 bincode = "1.0"
 log = "0.4"
 ckb-core = { path = "../core" }
+ckb-shared = { path = "../shared" }
 ckb-util = { path = "../util" }
 ckb-db = { path = "../db" }
+ckb-time = { path = "../util/time" }
+ckb-notify = { path = "../notify" }
 avl-merkle = { path = "../util/avl" }
 bigint = { git = "https://github.com/nervosnetwork/bigint" }
 lru-cache = { git = "https://github.com/nervosnetwork/lru-cache" }
 fnv = "1.0.3"
-ckb-time = { path = "../util/time" }
-ckb-notify = { path = "../notify" }
+crossbeam-channel = "0.2"
 
 [dev-dependencies]
 env_logger = "0.4"
