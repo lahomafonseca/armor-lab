@@ -8,10 +8,10 @@ compact_target = 0x1c00e904
 uncles_hash = "0x0000000000000000000000000000000000000000000000000000000000000000"
 nonce = "0x0"
 # run `cargo run cli hashes -b` to get the genesis hash
-hash = "0x4836e900d7ce6cdc1853e059750a3a02456351cf155dfcc2262d542b18a6aa1c"
+hash = "0x2d8c530cdb1085db09ca3f4c061174ba740aba05aaaf30098a005eba4307db39"
 
 [genesis.genesis_cell]
-message = "rylai-v13"
+message = "rylai"
 
 [genesis.genesis_cell.lock]
 code_hash = "0x0000000000000000000000000000000000000000000000000000000000000000"
