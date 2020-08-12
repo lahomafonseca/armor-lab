@@ -121,6 +121,7 @@ pub(crate) fn create_transaction(
     builder.build()
 }
 
+// Ensure block txs syntactic correctness checked before resolve
 #[test]
 fn non_contextual_block_txs_verify() {
     let (_, _, always_success_script) = always_success_cell();
