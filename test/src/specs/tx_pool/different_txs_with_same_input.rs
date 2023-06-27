@@ -7,9 +7,9 @@ use ckb_types::{
     prelude::*,
 };
 
-pub struct DifferentTxsWithSameInput;
+pub struct DifferentTxsWithSameInputWithOutRBF;
 
-impl Spec for DifferentTxsWithSameInput {
+impl Spec for DifferentTxsWithSameInputWithOutRBF {
     fn run(&self, nodes: &mut Vec<Node>) {
         let node0 = &nodes[0];
 
@@ -20,8 +20,16 @@ impl Spec for DifferentTxsWithSameInput {
         let tx1 = node0.new_transaction(tx_hash_0.clone());
         let tx2_temp = node0.new_transaction(tx_hash_0);
 
-        eprintln!("tx1 hash: {:?} short_id: {:?}", tx1.hash(), tx1.proposal_short_id());
-        eprintln!("tx2 hash: {:?} short_id: {:?}", tx2_temp.hash(), tx2_temp.proposal_short_id());
+        eprintln!(
+            "tx1 hash: {:?} short_id: {:?}",
+            tx1.hash(),
+            tx1.proposal_short_id()
+        );
+        eprintln!(
+            "tx2 hash: {:?} short_id: {:?}",
+            tx2_temp.hash(),
+            tx2_temp.proposal_short_id()
+        );
         // Set tx2 fee to a higher value, tx1 capacity is 100, set tx2 capacity to 80 for +20 fee.
         let output = CellOutputBuilder::default()
             .capacity(capacity_bytes!(80).pack())
@@ -52,7 +60,7 @@ impl Spec for DifferentTxsWithSameInput {
             .map(TransactionView::hash)
             .collect();
 
-        // RBF (Replace-By-Fees) is not implemented
+        // RBF (Replace-By-Fees) is not enabled
         assert!(commit_txs_hash.contains(&tx1.hash()));
         assert!(!commit_txs_hash.contains(&tx2.hash()));
 
@@ -89,4 +97,9 @@ impl Spec for DifferentTxsWithSameInput {
         // assert!(ret.transaction.is_none());
         // assert!(matches!(ret.tx_status.status, Status::Rejected));
     }
+
+    fn modify_app_config(&self, config: &mut ckb_app_config::CKBAppConfig) {
+        config.tx_pool.enable_rbf = false;
+    }
 }
+
